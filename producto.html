@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Detalle del Producto</title>
+    <style>
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #0dcaf0 !important;
+            transform: translateY(-2px);
+        }
+        .dropdown-item:hover {
+            background-color: #0dcaf0;
+            color: white !important;
+        }
+        .img-grande {
+            max-height: 400px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html" style="color: #ffffff; font-weight: bold;">Inicio</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" style="color: #cecece;">Productos</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="computadoras.html">Computadoras</a></li>
+                            <li><a class="dropdown-item" href="laptops.html">Laptops</a></li>
+                            <li><a class="dropdown-item" href="celulares.html">Celulares</a></li>
+                            <li><a class="dropdown-item" href="tablets.html">Tablets</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-body text-center p-4">
+                        <img id="imagen" src="" alt="Producto" class="img-grande mb-4">
+                        <h1 id="titulo" class="mb-3"></h1>
+                        <h4 id="precio" class="text-success mb-3"></h4>
+                        <hr>
+                        <div id="descripcion" class="text-start p-3" style="font-size: 17px; line-height: 1.8;"></div>
+                        <hr>
+                        <div class="mt-4 d-flex justify-content-center gap-3">
+                            <a href="celulares.html" class="btn btn-secondary px-4 py-2">⬅️ Volver</a>
+                            <a href="formulario.html" class="btn btn-success px-4 py-2">✅ Confirmar Compra</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    window.onload = function() {
+        let parametro = new URLSearchParams(window.location.search);
+        let producto = parametro.get('producto');
+
+        let datos = {
+            "redmi-note-14": {
+                titulo: "Redmi Note 14",
+                precio: "Q 2,990",
+                imagen: "imagenes/celular1.jpg",
+                descripcion: `
+                    <strong>Especificaciones completas:</strong><br><br>
+                    • Memoria: 8GB de RAM | 256GB de almacenamiento<br>
+                    • Pantalla: 6.67" AMOLED 120Hz<br>
+                    • Cámara Principal: 108 MP Alta Calidad<br>
+                    • Batería: 5000 mAh<br>
+                    • Carga rápida: 67W<br>
+                    • Procesador: MediaTek Dimensity<br>
+                    • Sistema Operativo: Android 14
+                `
+            },
+            "galaxy-a56-5g": {
+                titulo: "Galaxy A56 5G",
+                precio: "Q 4,300",
+                imagen: "imagenes/celular2.jpg",
+                descripcion: `
+                    <strong>Especificaciones completas:</strong><br><br>
+                    • Memoria: 8GB de RAM | 450GB de almacenamiento<br>
+                    • Pantalla: 6.4" Super AMOLED 120Hz<br>
+                    • Resistencia: IP67 (Agua y Polvo)<br>
+                    • Cámara: 50 MP con estabilización óptica<br>
+                    • Batería: 5000 mAh<br>
+                    • Carga: 25W<br>
+                    • Conectividad: 5G / WiFi 6
+                `
+            },
+            "galaxy-a26-5g": {
+                titulo: "Galaxy A26 5G",
+                precio: "Q 3,500",
+                imagen: "imagenes/celular3.jpg",
+                descripcion: `
+                    <strong>Especificaciones completas:</strong><br><br>
+                    • Memoria: 16GB de RAM | 500GB de almacenamiento<br>
+                    • Pantalla: 6.7" TFT LCD 120Hz<br>
+                    • Procesador: Snapdragon 6 Gen 1<br>
+                    • Cámara Principal: 50 MP<br>
+                    • Seguridad: Lector de huella lateral<br>
+                    • Batería: 5000 mAh<br>
+                    • Uso: Ideal para diario y entretenimiento
+                `
+            },
+            "poco-x7-pro": {
+                titulo: "POCO X7 Pro",
+                precio: "Q 3,800",
+                imagen: "imagenes/celular4.jpg",
+                descripcion: `
+                    <strong>Especificaciones completas:</strong><br><br>
+                    • Memoria: 16GB de RAM | 256GB de almacenamiento<br>
+                    • Procesador: Potente para juegos<br>
+                    • Pantalla: AMOLED 120Hz<br>
+                    • Cámara: Alta resolución<br>
+                    • Batería: 5000 mAh<br>
+                    • Carga rápida: 90W<br>
+                    • Diseño moderno y resistente
+                `
+            }
+        };
+
+        if(datos[producto]){
+            document.getElementById('titulo').textContent = datos[producto].titulo;
+            document.getElementById('precio').textContent = datos[producto].precio;
+            document.getElementById('imagen').src = datos[producto].imagen;
+            document.getElementById('descripcion').innerHTML = datos[producto].descripcion;
+        }
+    };
+    </script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>|

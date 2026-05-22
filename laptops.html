@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Laptops | Advanced Technology</title>
+    <style>
+        /* ✅ MODO OSCURO / DÍA - NOCHE */
+        body {
+            background-color: #f3eed9;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        .modo-oscuro {
+            background-color: #1a1a1a !important;
+            color: #f1f1f1 !important;
+        }
+        .modo-oscuro .card {
+            background-color: #2d2d2d !important;
+            color: white !important;
+        }
+        .modo-oscuro .card-text {
+            color: #ddd !important;
+        }
+        .modo-oscuro .dropdown-menu {
+            background-color: #2d2d2d;
+        }
+        .modo-oscuro .dropdown-item {
+            color: white !important;
+        }
+        .modo-oscuro .dropdown-item:hover {
+            background-color: #0099cc !important;
+        }
+        .modo-oscuro footer {
+            background-color: #111 !important;
+        }
+        #botonModo {
+            position: fixed;
+            top: 15px;
+            right: 80px;
+            z-index: 9999;
+            border-radius: 20px;
+        }
+
+        /* ✅ Aparecer suave */
+        .card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: aparecer 0.6s forwards;
+            background-color: white;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.4s; }
+        .card:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes aparecer {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ✅ Brillo y movimiento al pasar el mouse */
+        .card:hover {
+            transform: translateY(-6px) !important;
+            box-shadow: 0 8px 25px rgba(0, 153, 204, 0.35) !important;
+        }
+
+        .card-img-top {
+            height: 250px;
+            object-fit: contain;
+            padding: 15px;
+        }
+        .btn-ver {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            width: 80%;
+            margin: 0 auto 20px;
+            display: block;
+            text-decoration: none;
+            padding: 6px 0;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+        /* ✅ Botón brilla */
+        .btn-ver:hover {
+            background-color: #00b8e6 !important;
+            box-shadow: 0 0 12px rgba(0, 184, 230, 0.6);
+            color: white;
+        }
+
+        /* ✅ MENÚ PRINCIPAL ACTIVO Y BRILLA */
+        .nav-link.active {
+            color: #00b8e6 !important;
+            font-weight: bold;
+            border-bottom: 2px solid #00b8e6;
+        }
+        .nav-link:hover {
+            color: #00b8e6 !important;
+            transition: all 0.3s ease;
+        }
+
+        /* ✅ MENÚ DESPLEGABLE TAMBIÉN BRILLA */
+        .dropdown-item:hover {
+            background-color: #0099cc !important;
+            color: white !important;
+            transition: all 0.2s ease;
+        }
+        .dropdown-item.active {
+            background-color: #0099cc !important;
+            color: white !important;
+        }
+
+        footer {
+            background-color: #343a40;
+            color: white;
+            margin-top: 50px;
+            padding: 20px 0;
+            transition: background 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ✅ BOTÓN DÍA / NOCHE -->
+<button id="botonModo" class="btn btn-sm btn-outline-light"> Modo Noche</button>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="inicio.html">Inicio</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Productos</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="computadoras.html">Computadoras</a></li>
+                        <li><a class="dropdown-item active" href="laptops.html">Laptops</a></li>
+                        <li><a class="dropdown-item" href="celulares.html">Celulares</a></li>
+                        <li><a class="dropdown-item" href="tablets.html">Tablets</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <h2 class="text-center mb-5">Laptops Disponibles</h2>
+    <div class="row">
+
+        <!-- Laptop 1 -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card text-center">
+                <img src="imagenes/laptop1.png" class="card-img-top" alt="Asus Tuf Gaming">
+                <div class="card-body">
+                    <h5 class="card-title">Asus Tuf Gaming</h5>
+                    <p class="card-text">Q 7,500.00</p>
+                    <!-- ✅ AQUÍ ESTABA EL ERROR, AHORA VA DIRECTO A DETALLE -->
+                    <a href="detalle_laptop.html?producto=asus-tuf-gaming" class="btn-ver">Ver Productos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Laptop 2 -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card text-center">
+                <img src="imagenes/laptop2.png" class="card-img-top" alt="Asus Vivobook">
+                <div class="card-body">
+                    <h5 class="card-title">Asus Vivobook</h5>
+                    <p class="card-text">Q 4,200.00</p>
+                    <a href="detalle_laptop.html?producto=asus-vivobook" class="btn-ver">Ver Productos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Laptop 3 -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card text-center">
+                <img src="imagenes/laptop3.png" class="card-img-top" alt="HP Victus">
+                <div class="card-body">
+                    <h5 class="card-title">HP Victus</h5>
+                    <p class="card-text">Q 8,900.00</p>
+                    <a href="detalle_laptop.html?producto=hp-victus" class="btn-ver">Ver Productos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Laptop 4 -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card text-center">
+                <img src="imagenes/laptop4.png" class="card-img-top" alt="Lenovo ThinkPad">
+                <div class="card-body">
+                    <h5 class="card-title">Lenovo ThinkPad</h5>
+                    <p class="card-text">Q 5,200.00</p>
+                    <a href="detalle_laptop.html?producto=lenovo-thinkpad" class="btn-ver">Ver Productos</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer class="text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>Advanced Technology</h5>
+                <p>Tu tienda de confianza. Los mejores equipos al mejor precio.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Enlaces rápidos</h5>
+                <ul class="list-unstyled">
+                    <li><a href="inicio.html" class="text-white text-decoration-none">Inicio</a></li>
+                    <li><a href="computadoras.html" class="text-white text-decoration-none">Computadoras</a></li>
+                    <li><a href="laptops.html" class="text-white text-decoration-none">Laptops</a></li>
+                    <li><a href="celulares.html" class="text-white text-decoration-none">Celulares</a></li>
+                    <li><a href="tablets.html" class="text-white text-decoration-none">Tablets</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Contacto</h5>
+                <p>📍 Santa Cruz Barillas</p>
+                <p>📞 +502 1234-5678</p>
+                <p>✉️ contacto@advancedtechnology.com</p>
+            </div>
+        </div>
+        <hr class="text-white my-2">
+        <div class="row text-center">
+            <div class="col-12">
+                <p class="small mb-0">&copy; 2026 Advanced Technology - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ✅ FUNCIONAMIENTO DEL MODO NOCHE / DÍA -->
+<script>
+let boton = document.getElementById("botonModo");
+
+// Cargar la última opción guardada
+if(localStorage.getItem("modo") === "oscuro") {
+    document.body.classList.add("modo-oscuro");
+    boton.textContent = " Modo Día";
+}
+
+boton.onclick = () => {
+    document.body.classList.toggle("modo-oscuro");
+    if(document.body.classList.contains("modo-oscuro")) {
+        boton.textContent = " Modo Día";
+        localStorage.setItem("modo", "oscuro");
+    } else {
+        boton.textContent = " Modo Noche";
+        localStorage.setItem("modo", "claro");
+    }
+};
+</script>
+
+</body>
+</html>
